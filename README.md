@@ -665,4 +665,4 @@ sudo systemctl start sudoq-agent
 
 ## License
 
-MIT
+GPL
