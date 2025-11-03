@@ -1,0 +1,4 @@
+bin
+migrations/001_initial_schema.sql
+migrations/002_add_new_features.sql
+.env
