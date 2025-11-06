@@ -12,6 +12,8 @@ import (
 
 	"sudoq/internal/agent/executor"
 	"sudoq/pkg/models"
+
+	"github.com/joho/godotenv"
 )
 
 type Agent struct {
@@ -132,6 +134,10 @@ func (a *Agent) run() {
 }
 
 func main() {
+	if err := godotenv.Load("/etc/sudoq/.env.agent"); err != nil {
+		log.Fatalf("Failed to get .env : %s", err.Error())
+	}
+
 	serverURL := os.Getenv("SUDOQ_SERVER_URL")
 	if serverURL == "" {
 		serverURL = "http://localhost:8080"

@@ -10,14 +10,18 @@ import (
 	"sudoq/internal/server/api"
 	"sudoq/internal/server/db"
 
+	"github.com/joho/godotenv"
 	_ "github.com/lib/pq"
 )
 
 func main() {
+	if err := godotenv.Load("/etc/sudoq/.env.server"); err != nil {
+		log.Fatalf("Failed to get .env : %s", err.Error())
+	}
 	// Database connection
 	dbURL := os.Getenv("DATABASE_URL")
 	if dbURL == "" {
-		dbURL = "postgres://postgres:postgres@localhost:5433/sudoq?sslmode=disable"
+		dbURL = "postgres://postgres:postgres@localhost:5432/sudoq?sslmode=disable"
 	}
 
 	database, err := sql.Open("postgres", dbURL)
